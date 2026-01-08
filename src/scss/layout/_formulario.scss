@@ -1,0 +1,69 @@
+// FORMULARIO (datos y cita)
+
+.formulario{
+    width: 100%; // para que tome todo el ancho disponible
+    padding-top: 2rem;
+    .campo-especifico{
+        .campo-especifico__label{
+            color: $blanco;
+            font-size: 2rem;
+        }
+        .campo-especifico__input{
+            width: 100%; /*para que el box ocupe todo el espacio disponible en celulares*/
+            height: 4rem; /*altura del box en celulares*/
+            margin: 1rem 0;
+            border: 1.5px solid $amarillo; /*color del borde del box*/
+            border-radius: 1rem;
+            padding: 1rem;
+
+            // Estas clases vienen de JS para validacion en tiempo real
+            &.rojo{
+                outline: 5px solid $amarillo; /*color del borde del box*/
+                border: 0;
+            }
+            &.verde{
+                outline: 5px solid rgb(0, 197, 0); /*color del borde del box*/
+                border: 0;
+            }
+        }
+        .campo-especifico__input--textarea{
+            height: 15rem;
+        }
+        @include tablet-pc{
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem; /*margen para separar cada campo*/
+            gap: 2rem; /*espacio que separa al label del box*/
+
+            &.textarea{ // Para que esté a la misma altura que el placeholder y el box de textarea
+                align-items: normal;
+            }
+
+            .campo-especifico__label{ 
+                flex: 0 0 15.1rem; // factor de crecimiento
+                text-align: right;
+            }
+            .campo-especifico__input{ 
+                flex: 1; 
+                margin: 0;
+            }
+            .campo-especifico__input--textarea{
+                height: 10rem;
+            }
+        }
+    }
+
+    // Esta clase viene de JS, para los divs abajo de cada input que son para validacion en tiempo real
+    .individual{
+        font-weight: $negrita;
+        color: $amarillo;
+        font-style: italic;
+        text-align: center;
+        font-size: 1.5rem;
+        line-height: 2rem;
+        margin: 1.5rem 0!important;
+        @include tablet-pc{
+            margin: 1.5rem 0 1.5rem 17rem!important;
+        }
+    }
+}

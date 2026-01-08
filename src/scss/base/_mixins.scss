@@ -1,0 +1,29 @@
+//MIXINS
+//Como funciones de JS y MediaQuerys de CSS
+
+@mixin tablet-pc {
+    @media(min-width: $tablet-pc){ /*tableta y computadora*/
+        @content;
+    }
+}
+@mixin celular {
+    @media(max-width: $celular){ /*tableta y computadora*/
+        @content;
+    }
+}
+@mixin mitad {
+    @media(min-width: $celular) and (max-width: $tablet-pc){ /*entre celular y tableta*/
+        @content;
+    }
+}
+@mixin pc {
+    @media(min-width: $pc){ /*entre celular y tableta*/
+        @content;
+    }
+}
+// Para aplicar grid
+@mixin grid($columnas, $gap) { // Parametros
+    display: grid;
+    grid-template-columns: repeat($columnas, 1fr);
+    gap: $gap;
+}

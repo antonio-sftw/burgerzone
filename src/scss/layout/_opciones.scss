@@ -1,0 +1,26 @@
+// OPCIONES (nav)
+
+.app__opciones{
+    @include grid(3, 2rem);
+    button{
+        background-color: $blanco;
+        padding:  1rem;
+        border: none;
+        text-transform: uppercase;
+        font-weight: $negrita;
+        border-radius: .5rem;
+        &:hover{
+            cursor: pointer;
+            background-color: $amarillo;
+            color: $rojo;
+        }
+        &:focus{
+            outline: 0px;
+        }
+        // clase que viene de JS para resaltar el boton actual
+        &.actual{ 
+            background-color: $amarillo;
+            color: $rojo;
+        }
+    }
+}

@@ -1,0 +1,50 @@
+// RESUMEN
+
+.resumen{
+    // Estas clases vienen de JS
+    .invalidar-resumen{
+        margin-top: 5rem!important;
+        font-style: italic;
+    }
+    .blanco{
+        font-weight: $normal;
+        color: $blanco;
+    }
+    .resumen__parrafo{
+        margin-bottom: 1rem;
+        span{
+            font-size: 2.2rem;
+            color: $amarillo;
+            font-weight: $negrita;
+        }
+    }
+    .resumen-comidas{
+        h3{
+            margin-top: 2.5rem;
+        }
+        .contenedor-comida{
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid $blanco;
+            &:last-of-type{
+                border-bottom: none;
+            }
+            .precio-comida{
+                font-size: 2.3rem;
+                color: $amarillo;
+                font-weight: $negrita;
+            }
+        }
+    }
+    .cantidad-pagar{
+        text-align: end;
+        font-size: 3rem;
+        color: $amarillo;
+        font-weight: $negrita;
+        span{
+            font-size: 2.5rem;
+            font-weight: $normal;
+            color: $blanco;
+        }
+    }
+}

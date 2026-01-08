@@ -1,0 +1,42 @@
+// PAGINACION (botones anterior-siguiente)
+
+.paginacion{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5rem;
+    margin-bottom: 2rem;
+    @include tablet-pc{
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    button{
+        background-color: $blanco;
+        color: $negro;
+        padding: 1rem 3rem; // arriba-abajo y iz-der
+        border: none;
+        text-transform: uppercase;
+        font-weight: $negrita;
+        font-size: 2rem;
+        border-radius: .5rem;
+        margin-bottom: 2rem;
+        &:hover{
+            cursor: pointer;
+            background-color: $amarillo;
+            color: $rojo;
+        }
+        &:focus{
+            outline: 0px;
+        }
+
+        // Esta clase viene de JS
+        &.ocultar{
+            display: none; // en celular el elemento no se despliega
+            @include tablet-pc{
+                visibility: hidden; // el elemento aun existe pero se le oculta al usuario
+                display: block;
+            }
+        }
+    }
+}

@@ -1,0 +1,68 @@
+// BARBERIA (Vista general)
+
+body{
+    background-color: $rojo;
+    overflow-y: scroll; // para forzar que aparezca la barra de scroll vertical
+}
+.burger{
+    display: block;
+    @include pc{
+        height: 100vh; // ver video 182
+        @include grid(2, 0);
+    }
+    .burger__imagen{
+        grid-row: 1/2;
+        grid-column: 2/3;
+        background-image: url(../imagenes/2.webp); // se sale una vez de la carpeta porque está en build el archivo
+        background-size: cover; // para que tome todo el espacio disponible
+        background-position: center center; // para que muestre el centro en todos los tamaños de pantalla
+        background-repeat: no-repeat;
+        height: 20rem; // tamaño imagen celular
+        @include tablet-pc{ //tamaño ipad hasta ipad pro
+            height: 25rem;
+            background-position-y: 53%;
+        }
+        @include pc{
+            background-image: url(../imagenes/1.webp);
+            height: auto; // tamaño imagen pc
+        }
+    }
+    .burger__app{
+        grid-row: 1/2;
+        grid-column: 1/2;
+        padding-top: 3rem;
+        .opciones{
+            p{
+                margin: 1rem 0; // arriba-abajo y iz-der
+            }
+            h2{
+                margin-bottom: 2rem;
+            }
+            .leyenda{
+                font-size: 1.5rem; 
+                font-style: italic;
+            }
+            .aviso{
+                text-align: center;
+                font-size: 1.5rem;
+                background-color: $amarillo;
+                font-weight: $negrita;
+                color: $negro;
+                padding: .7rem;
+                border-radius: 1rem;
+            }
+            margin-top: 2rem;
+
+            display: none; //por defecto hasta que se combine con la clase mostrar-seccion de JS
+        }
+        .copyright{
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        // Clase que viene de JS, para mostrar el DIV de la opcion seleccionada en la NAV
+        .mostrar-seccion{
+            display: block!important; //especificidad o exepcion para darle el mayor rango
+        }
+    }
+}

@@ -1,0 +1,48 @@
+// MENU (listado-menu)
+
+.listado-menu{
+    @include tablet-pc{
+        @include grid(2, 2rem);
+    }
+    margin: 2rem 0;
+    // ESTAS CLASES VIENEN DE JS
+    .div-comida{ //cada servicio individual
+        background-color: $blanco;
+        padding: .5rem 2rem;
+        border-radius: 1rem; // esquinas redondeadas
+        margin-bottom: 2rem; //celulares
+        @include tablet-pc{
+            margin-bottom: 0;
+        }
+        &:hover{
+            cursor: pointer;
+        }
+        &:focus{
+            outline: 0px;
+        }
+        // Evento de seleccionar servicio JS
+        &.seleccionado{
+            background-color: $amarillo;
+            .nombre-comida, .precio-comida{
+                color: $negro;
+            }
+        }
+        .nombre-comida{
+            color: $negro;
+            font-weight: $negrita;
+        }
+        .descripcion-comida{
+            color: $negro;
+            font-size: 1.3rem;
+            font-style: italic;
+        }
+        .precio-comida{
+            color: $rojo;
+            font-size: 2.3rem;
+            font-weight: $negrita;
+            .cant{
+                color: $rojo;
+            }
+        }
+    }
+}
